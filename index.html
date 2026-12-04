@@ -487,6 +487,30 @@ body.cover-open{overflow:hidden}
 @media(max-width:700px){.video-section{min-height:auto;padding:100px 0}.video-frame-label{top:24px;left:26px}.members-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(76px,auto));max-width:520px}.members-grid::before{width:140px;height:140px}.member-card:nth-child(1){grid-area:1/1}.member-card:nth-child(2){grid-area:1/2}.member-card:nth-child(3){grid-area:2/2}.member-card:nth-child(4){grid-area:3/2}.member-card:nth-child(5){grid-area:3/1}.member-card:nth-child(6){grid-area:2/1}}
 @media(max-width:440px){.members-grid{padding:8px 0}.members-grid::before{width:110px;height:110px}.member-name{padding:0 8px}.video-section .section-head{align-items:flex-start;gap:12px}.video-frame::before{inset:9px}.video-frame-label{top:18px;left:20px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.member-card{transition:none}}
+
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:clip}
+  nav{display:block;padding:8px 0 0}
+  nav .logo{padding:0 16px;font-size:15px}
+  nav .logo small{display:none}
+  nav .nav-links{display:flex;overflow-x:auto;gap:2px;white-space:nowrap;padding:0 12px;scrollbar-width:none}
+  nav .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;flex:none}
+  section[id]{scroll-margin-top:82px}
+  .entry-lit{mask-image:none;-webkit-mask-image:none;display:flex;flex-direction:column;align-items:stretch;padding:clamp(20px,6svh,64px) 7vw 16px;height:100%;overflow:auto}
+  .entry-copy{position:relative;z-index:1;flex:none}
+  .entry-visual{position:relative;inset:auto;flex:1 1 34svh;min-height:70px;width:100%;height:auto}
+  .entry-cta,.bloom-trigger{min-height:44px}
+  .hero{min-height:auto;padding:98px 0 32px;display:block}
+  .hero .wrap{display:flex;flex-direction:column;gap:16px}
+  .hero-inner{max-width:none;width:100%}
+  .hero-stage{position:relative;inset:auto;width:100%;height:clamp(270px,84vw,440px);min-height:0;transform:none}
+  .sequence-frame{height:clamp(290px,102vw,480px);min-height:0}
+  .words-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .word-card{padding:16px 12px;min-width:0}
+  .members-section{min-height:auto;padding:78px 0}
+  .video-section{min-height:auto;padding:70px 0}
+  .video-frame video{max-width:100%;display:block}
+}
 </style>
 </head>
 <body class="cover-open" data-page-node-id="23XQCJJNxohrTIX9o3V1Ca">
