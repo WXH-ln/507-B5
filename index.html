@@ -583,10 +583,11 @@ body.cover-open{overflow:hidden}
     if (!start || e.touches.length !== 1) return;
     const finger=e.touches[0], up=start[1]-finger.clientY;
     if (up>48 && up>1.4*Math.abs(finger.clientX-start[0])) {
+      if(e.cancelable)e.preventDefault();
       start=null;
       enterSite();
     }
-  }, {passive:true});
+  }, {passive:false});
   for (const event of ['touchend','touchcancel']) cover.addEventListener(event,()=>{start=null},{passive:true});
 
   cover.addEventListener('keydown', event => {
