@@ -527,6 +527,12 @@ body.cover-open{overflow:hidden}
 .film-pair figcaption{margin:0 0 10px;font:inherit;color:var(--ink)}
 .film-pair video{display:block;width:100%;height:clamp(180px,32vw,430px);background:#030404;object-fit:contain}
 @media(max-width:600px){.floristry-scene{grid-template-columns:1fr;gap:20px;padding:32px 22px}.floristry-scene img{width:min(62vw,255px);justify-self:center}.gallery-card figcaption{gap:6px;padding:9px 8px}.gallery-card h3{font-size:14px;letter-spacing:0}.film-pair figcaption{font-size:14px}}
+@media (max-width:760px) and (pointer:coarse){
+ #entry-cover{touch-action:pinch-zoom}
+ #entry-cover.is-leaving{visibility:visible;background:#000;transition:opacity .46s ease .38s}
+ #entry-cover.is-leaving>*{opacity:0;transition:opacity .22s ease}
+ #entry-cover.is-leaving .entry-lit{opacity:0}
+}
 </style>
 </head>
 <body class="cover-open" data-page-node-id="23XQCJJNxohrTIX9o3V1Ca">
@@ -568,6 +574,21 @@ body.cover-open{overflow:hidden}
   window.addEventListener('pointermove', moveLight, { passive: true });
   cover.addEventListener('pointerdown', moveLight);
   cover.querySelector('.entry-cta').addEventListener('click', enterSite);
+  let start;
+  cover.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 && matchMedia('(max-width:760px) and (pointer:coarse)').matches
+      ? [e.touches[0].clientX, e.touches[0].clientY] : null;
+  }, {passive:true});
+  cover.addEventListener('touchmove', e => {
+    if (!start || e.touches.length !== 1) return;
+    const finger=e.touches[0], up=start[1]-finger.clientY;
+    if (up>48 && up>1.4*Math.abs(finger.clientX-start[0])) {
+      start=null;
+      enterSite();
+    }
+  }, {passive:true});
+  for (const event of ['touchend','touchcancel']) cover.addEventListener(event,()=>{start=null},{passive:true});
+
   cover.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
